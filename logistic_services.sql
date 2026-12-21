@@ -303,7 +303,7 @@ set delay_in_delivery=0
 where delay_in_delivery<0;
  --Analyzing customer churn--
 select c.customer_id, c.customer_name,c.sector,sum(s.quantity) as quantity,round(sum(s.freight_revenue)::numeric,2) as revenue,
-round(avg(s.delay_in_delivery)::numeric,2)as avg_delay,c.is_active as exited
+round(avg(s.delay_in_delivery)::numeric,2)as avg_delay,c.is_active as active
 from customers as c
 right join new_ship as s
 on s.customer_id=c.customer_id
